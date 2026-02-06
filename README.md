@@ -139,12 +139,12 @@ We support three main ways of using Hugging Face's [accelerate 🚀](https://git
 To perform *data-parallel evaluation* (where each GPU loads a **separate full copy** of the model), we leverage the `accelerate` launcher as follows:
 
 ```bash
-accelerate launch -m lm_eval --model hf \
+uv run accelerate launch -m lm_eval --model hf \
     --tasks lambada_openai,arc_easy \
     --batch_size 16
 ```
 
-(or via `accelerate launch --no-python lm_eval`).
+(or via `uv run accelerate launch --no-python lm_eval`).
 
 For cases where your model can fit on a single GPU, this allows you to evaluate on K GPUs K times faster than on one.
 
@@ -173,7 +173,7 @@ For more advanced users or even larger models, we allow for the following argume
 The third option is to use both at the same time. This will allow you to take advantage of both data parallelism and model sharding, and is especially useful for models that are too large to fit on a single GPU.
 
 ```bash
-accelerate launch --multi_gpu --num_processes {nb_of_copies_of_your_model} \
+uv run accelerate launch --multi_gpu --num_processes {nb_of_copies_of_your_model} \
     -m lm_eval --model hf \
     --tasks lambada_openai,arc_easy \
     --model_args parallelize=True \
@@ -262,7 +262,7 @@ By default, only one GPU is used. But we do support either data replication or t
 1) To enable data replication, set the `model_args` of `devices` to the number of data replicas to run. For example, the command to run 8 data replicas over 8 GPUs is:
 
 ```bash
-torchrun --nproc-per-node=8 --no-python lm_eval \
+uv run torchrun --nproc-per-node=8 --no-python lm_eval \
     --model nemo_lm \
     --model_args path=<path_to_nemo_model>,devices=8 \
     --tasks hellaswag \
@@ -272,14 +272,14 @@ torchrun --nproc-per-node=8 --no-python lm_eval \
 1) To enable tensor and/or pipeline parallelism, set the `model_args` of `tensor_model_parallel_size` and/or `pipeline_model_parallel_size`. In addition, you also have to set up `devices` to be equal to the product of `tensor_model_parallel_size` and/or `pipeline_model_parallel_size`. For example, the command to use one node of 4 GPUs with tensor parallelism of 2 and pipeline parallelism of 2 is:
 
 ```bash
-torchrun --nproc-per-node=4 --no-python lm_eval \
+uv run torchrun --nproc-per-node=4 --no-python lm_eval \
     --model nemo_lm \
     --model_args path=<path_to_nemo_model>,devices=4,tensor_model_parallel_size=2,pipeline_model_parallel_size=2 \
     --tasks hellaswag \
     --batch_size 32
 ```
 
-Note that it is recommended to substitute the `python` command by `torchrun --nproc-per-node=<number of devices> --no-python` to facilitate loading the model into the GPUs. This is especially important for large checkpoints loaded into multiple GPUs.
+Note that it is recommended to substitute the `python` command by `uv run torchrun --nproc-per-node=<number of devices> --no-python` to facilitate loading the model into the GPUs. This is especially important for large checkpoints loaded into multiple GPUs.
 
 Not supported yet: multi-node evaluation and combinations of data replication with tensor or pipeline parallelism.
 
@@ -405,7 +405,7 @@ If you have a Metal compatible Mac, you can run the eval harness using the MPS b
 > You can inspect what the LM inputs look like by running the following command:
 >
 > ```bash
-> python write_out.py \
+> uv run python write_out.py \
 >     --tasks <task1,task2,...> \
 >     --num_fewshot 5 \
 >     --num_examples 10 \
@@ -525,7 +525,7 @@ lm_eval \
 Then, you can upload the resulting data using the `zeno_visualize` script:
 
 ```bash
-python scripts/zeno_visualize.py \
+uv run python scripts/zeno_visualize.py \
     --data_path output \
     --project_name "Eleuther Project"
 ```

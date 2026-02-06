@@ -6,7 +6,7 @@ The provided directory should contain
 the ngram files and info.json produced in "Pile Ngram Generation" further down.
 
 ```bash
-python -m lm_eval \
+uv run python -m lm_eval \
     --model gpt2 \
     --device 0 \
     --tasks sciq
@@ -47,7 +47,7 @@ The relevant scripts can be found in `scripts/clean_training_data`, which also i
 
 ```bash
 export PYTHONHASHSEED=0
-python -m scripts/clean_training_data/generate_13_grams \
+uv run python -m scripts/clean_training_data/generate_13_grams \
        -dir path/to/working/directory \
        -n 13 \
        -buckets 500
@@ -58,7 +58,7 @@ Took approximately 4 days for us. We had the time to wait, but this could be sca
 6. Sort the generated 13-grams.
 
 ```bash
-python -m scripts/clean_training_data/sort_13_gram_buckets \
+uv run python -m scripts/clean_training_data/sort_13_gram_buckets \
        -dir path/to/working/directory/output
 ```
 
@@ -69,7 +69,7 @@ Took approximately 5 days for us. You could speed this up by spreading the files
 This step only takes a few hours.
 
 ```bash
-python -m scripts/clean_training_data/compress_and_package \
+uv run python -m scripts/clean_training_data/compress_and_package \
        -dir path/to/working/directory \
        -output path/to/final/directory \
        -procs 8

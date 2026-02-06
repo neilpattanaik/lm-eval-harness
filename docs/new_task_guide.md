@@ -460,7 +460,7 @@ To avoid conflict, each task needs to be registered with a unique name. Because 
 After registering your task, you can now check on your data downloading and verify that the few-shot samples look as intended. Run the following command with your desired args:
 
 ```bash
-python -m scripts.write_out \
+uv run python -m scripts.write_out \
     --output_base_path <path> \
     --tasks <your-task-name> \
     --sets <train | val | test> \

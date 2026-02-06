@@ -78,7 +78,7 @@ lm_eval --model hf --model_args pretrained=meta-llama/Llama-2-7b-hf --tasks fren
 
 HF and Accelerate options can be added when loading a model:
 ```bash
-  accelerate launch -m lm_eval --model hf --model_args pretrained=meta-llama/Llama-2-7b-hf,dtype="float16" --tasks french_bench
+  uv run accelerate launch -m lm_eval --model hf --model_args pretrained=meta-llama/Llama-2-7b-hf,dtype="float16" --tasks french_bench
 ```
 
 ### Checklist
